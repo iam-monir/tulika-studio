@@ -1,13 +1,7 @@
-Flask>=3.0,<4
-
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
+torchvision==0.23.0+cpu
+streamlit
 Pillow>=10.3
-
-torch>=2.2
-
-torchvision>=0.17
-
 numpy
-
-tqdm
-
-gunicorn; sys_platform != "win32"
+Flask>=3.0,<4
