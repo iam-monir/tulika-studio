@@ -4,8 +4,11 @@
 
 **Repaint your photo in the manner of any artwork.**
 
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-web_app-000000?logo=flask&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-AdaIN-EE4C2C?logo=pytorch&logoColor=white)
+
+[**🌐 Live Demo**](https://tulika-studio.streamlit.app/)
 
 <a href="#2-run">
   <img src="images/main.png" alt="Run">
