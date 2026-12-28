@@ -1,0 +1,13 @@
+Flask>=3.0,<4
+
+Pillow>=10.3
+
+torch>=2.2
+
+torchvision>=0.17
+
+numpy
+
+tqdm
+
+gunicorn; sys_platform != "win32"

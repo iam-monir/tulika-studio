@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tulika Studio: turn a photo into a painting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+  <main class="studio">
+    <form class="panel" id="form">
+      <header class="brand">
+        <h1>Tulika</h1>
+        <p>Repaint your photo in the manner of any artwork.</p>
+      </header>
+
+      <section aria-labelledby="photo-title">
+        <h2 id="photo-title">Your photo</h2>
+        <label class="drop" id="photo-drop">
+          <input type="file" name="photo" id="photo" accept="image/jpeg,image/png,image/webp">
+          <img id="photo-thumb" alt="" hidden>
+          <span class="drop-text">
+            <strong id="photo-name">Choose a photo</strong>
+            <small>or drop it here (JPG, PNG, WEBP)</small>
+          </span>
+        </label>
+        <button type="button" class="link" id="use-sample"
+                data-src="{{ url_for('static', filename='sample/photo.jpg') }}">Use the sample photo</button>
+      </section>
+
+      <fieldset>
+        <legend>Painting style</legend>
+        <div class="swatches">
+          {% for preset in presets %}
+          <label class="swatch" title="{{ preset.name }}">
+            <input type="radio" name="preset" value="{{ preset.id }}" {% if preset.id == "la-muse" or (loop.first and "la-muse" not in presets|map(attribute="id")) %}checked{% endif %}>
+            <img src="{{ url_for('static', filename='presets/' ~ preset.id ~ '.jpg') }}" alt="{{ preset.name }}">
+          </label>
+          {% endfor %}
+          <label class="swatch own" title="Upload your own style">
+            <input type="radio" name="preset" value="" id="own-radio">
+            <span id="own-plus" aria-hidden="true">+</span>
+            <img id="own-thumb" alt="Your style image" hidden>
+          </label>
+        </div>
+        <input type="file" name="style" id="style" accept="image/jpeg,image/png,image/webp" hidden>
+        <p class="chosen" id="style-name"></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="strength">Paint strength <output id="strength-out">100%</output></label>
+        <input type="range" name="strength" id="strength" min="0" max="1" step="0.05" value="1">
+      </div>
+
+      <fieldset>
+        <legend>Detail</legend>
+        <div class="segments">
+          <label><input type="radio" name="size" value="384"><span>Fast</span></label>
+          <label><input type="radio" name="size" value="512" checked><span>Balanced</span></label>
+          <label><input type="radio" name="size" value="768"><span>Fine</span></label>
+        </div>
+      </fieldset>
+
+      <div class="action">
+        <p class="error" id="error" role="alert" hidden></p>
+        <button type="submit" class="primary" id="submit">Paint photo</button>
+      </div>
+    </form>
+
+    <section class="wall" aria-label="Canvas">
+      <figure class="frame" id="frame">
+        <div class="compare" id="compare">
+          <img id="after" alt="Painted version"
+               src="{{ url_for('static', filename='sample/painted.jpg') }}">
+          <img id="before" alt="Original photo"
+               src="{{ url_for('static', filename='sample/photo.jpg') }}">
+          <span class="divider" aria-hidden="true"></span>
+          <input type="range" id="split" min="0" max="100" value="50"
+                 aria-label="Compare original and painting">
+        </div>
+        <div class="busy" id="busy" role="status" hidden>Painting your photo…</div>
+      </figure>
+      <div class="caption">
+        <p id="caption">🐦‍🔥Sample: a rural scene photo painted as La muse. Drag across the picture to compare.</p>
+        <a class="download" id="download" download="tulika-painting.png" hidden>Download painting</a>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
